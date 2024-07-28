@@ -34,7 +34,7 @@ const LoginPage = () => {
         </Link>
       </p> */}
       </AuthLayouts>
-      <Timer />
+      {/* <Timer /> */}
     </>
   );
 };

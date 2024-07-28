@@ -1,7 +1,13 @@
 /* eslint-disable no-unused-vars */
 import Button from "../Elements/Button";
 import InputForm from "../Elements/Input/";
+import { useEffect, useRef } from "react";
+
 const FormLogin = () => {
+  const emailRef = useRef(null);
+  useEffect(() => {
+    emailRef.current.focus();
+  }, []);
   const handleLogin = (e) => {
     e.preventDefault();
     localStorage.setItem("email", e.target.email.value);
@@ -16,6 +22,7 @@ const FormLogin = () => {
         name="email"
         type="email"
         placeholder="Example@mail.com"
+        ref={emailRef}
       />
       <InputForm
         title="password"

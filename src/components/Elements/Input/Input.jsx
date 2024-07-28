@@ -1,0 +1,21 @@
+/* eslint-disable no-unused-vars */
+import React from "react";
+import PropTypes from "prop-types";
+const Input = (props) => {
+  const { id, type, placeholder } = props;
+  return (
+    <input
+      id={id}
+      name={id}
+      type={type}
+      className="text-sm border rounded w-full py-2 px-3 text-slate-700 placeholder:opacity-50"
+      placeholder={placeholder}
+    />
+  );
+};
+Input.propTypes = {
+  id: PropTypes.string.isRequired,
+  type: PropTypes.string.isRequired,
+  placeholder: PropTypes.string.isRequired,
+};
+export default Input;

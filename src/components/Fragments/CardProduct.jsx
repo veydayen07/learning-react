@@ -13,17 +13,21 @@ const CardProduct = ({ children }) => {
 const header = ({ image, price }) => {
   return (
     <>
-      <h1 className="flex text-lg justify-center text-white">PhotoCard</h1>
+      <h1 className="flex text-lg justify-center text-white">Product</h1>
       <p className="flex justify-center items-center text-base text-white">
         {" "}
-        {price.toLocaleString("id-ID", {
+        {price.toLocaleString("en-US", {
           style: "currency",
-          currency: "IDR",
+          currency: "USD",
           minimumFractionDigits: 0,
         })}{" "}
       </p>
 
-      <img src={image} alt="products" className="p-8 rounded-t-lg" />
+      <img
+        src={image}
+        alt="products"
+        className="p-8 rounded-t-lg w-full min-h-96 max-h-96 object-cover"
+      />
     </>
   );
 };
@@ -42,7 +46,7 @@ const footer = ({ gen = "generasi ke ...", handleClick }) => {
     <div className="flex items-center justify-between px-5 pb-5">
       <span className="text-xl font-bold text-white">{gen}</span>
       <Button classname="bg-blue-600 " type="button" onClick={handleClick}>
-        Tambah Oshi
+        Add to cart
       </Button>
     </div>
   );

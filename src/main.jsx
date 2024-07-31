@@ -7,6 +7,8 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import LoginPage from "./pages/login";
 import RegisterPage from "./pages/register";
 import ProductPages from "./pages/product";
+import AppTest from "./pages/test1";
+import Test2 from "./pages/test2";
 
 const router = createBrowserRouter([
   {
@@ -19,11 +21,11 @@ const router = createBrowserRouter([
   },
   {
     path: "/hello",
-    element: (
-      <h1 className="flex justify-center min-h-screen items-center">
-        Hello Semuanya
-      </h1>
-    ),
+    element: <AppTest />,
+  },
+  {
+    path: "/test2",
+    element: <Test2 />,
   },
   {
     path: "/login",

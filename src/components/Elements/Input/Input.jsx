@@ -11,7 +11,7 @@ const Input = forwardRef((props, ref) => {
       id={id}
       name={id}
       type={type}
-      className="text-sm border rounded w-full py-2 px-3 text-slate-700 placeholder:opacity-50"
+      className="text-sm border outline-blue-400 rounded w-full py-2 px-3 text-slate-700 placeholder:opacity-50"
       placeholder={placeholder}
       ref={ref}
     />

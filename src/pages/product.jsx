@@ -89,9 +89,15 @@ const ProductPages = () => {
   const [cart, setCart] = useState([]);
   const [total, setTotal] = useState(0);
   const [productsss, setProductsss] = useState([]);
+  const [email, setEmail] = useState("");
   const totalRef = useRef(null);
   console.log(productsss);
   useEffect(() => {
+    if (localStorage.getItem("email")) {
+      setEmail(localStorage.getItem("email"));
+    } else {
+      setEmail("Guest");
+    }
     getProduct((data) => {
       setProductsss(data);
     });
@@ -158,7 +164,7 @@ const ProductPages = () => {
   return (
     <>
       <div className="h-20 bg-blue-600 flex items-center text-white justify-end px-10">
-        {localStorage.getItem("email") || "Guest"}
+        {email}
         <Button classname="bg-red-600 ml-5" type="button" onClick={logout}>
           Log out
         </Button>

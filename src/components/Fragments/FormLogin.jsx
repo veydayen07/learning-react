@@ -1,28 +1,34 @@
 /* eslint-disable no-unused-vars */
+import login from "../../Services/auth.service";
 import Button from "../Elements/Button";
 import InputForm from "../Elements/Input/";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FormLogin = () => {
-  const emailRef = useRef(null);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const usernameRef = useRef(null); //ini namanya useref
   useEffect(() => {
-    emailRef.current.focus();
+    usernameRef.current.focus();
   }, []);
   const handleLogin = (e) => {
     e.preventDefault();
-    localStorage.setItem("email", e.target.email.value);
-    localStorage.setItem("password", e.target.password.value);
-    window.location.href = "/products";
+    setUsername(e.target.username.value);
+    setPassword(e.target.password.value);
+    login({ username, password });
+    // localStorage.setItem("email", e.target.email.value);
+    // localStorage.setItem("password", e.target.password.value);
+
     // console.log("Password:", e.target.Password.value);
   };
   return (
     <form onSubmit={handleLogin}>
       <InputForm
-        title="email"
-        name="email"
-        type="email"
+        title="username"
+        name="username"
+        type="text"
         placeholder="Example@mail.com"
-        ref={emailRef}
+        ref={usernameRef}
       />
       <InputForm
         title="password"

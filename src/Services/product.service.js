@@ -37,4 +37,16 @@ const getProduct = (callback) => {
       throw new Error("Error fetching products");
     });
 };
-export { getProduct };
+const getDetailProduct = (id, callback) => {
+  axios
+    .get(`https://fakestoreapi.com/products/${id}`)
+    .then((response) => {
+      callback(response.data);
+      console.log(response.data);
+    })
+    .catch((error) => {
+      console.log(error);
+      throw new Error("Error get detail product");
+    });
+};
+export { getProduct, getDetailProduct };

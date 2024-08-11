@@ -9,6 +9,8 @@ import RegisterPage from "./pages/register";
 import ProductPages from "./pages/product";
 import AppTest from "./pages/test1";
 import Test2 from "./pages/test2";
+import ProfilePages from "./pages/profile";
+import DetailProductPage from "./pages/detailProduct";
 
 const router = createBrowserRouter([
   {
@@ -46,6 +48,14 @@ const router = createBrowserRouter([
   {
     path: "/products",
     element: <ProductPages></ProductPages>,
+  },
+  {
+    path: "/profile",
+    element: <ProfilePages />,
+  },
+  {
+    path: "/product/:id",
+    element: <DetailProductPage />,
   },
 ]);
 

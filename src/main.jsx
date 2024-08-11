@@ -11,6 +11,7 @@ import AppTest from "./pages/test1";
 import Test2 from "./pages/test2";
 import ProfilePages from "./pages/profile";
 import DetailProductPage from "./pages/detailProduct";
+import ErrorPage from "./pages/404";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,11 @@ const router = createBrowserRouter([
       <h1 className="flex justify-center min-h-screen items-center text-4xl">
         Hello World
       </h1>
+    ),
+    errorElement: (
+      <>
+        <ErrorPage />
+      </>
     ),
   },
   {

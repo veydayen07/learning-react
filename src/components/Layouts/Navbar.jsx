@@ -1,0 +1,53 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+/* eslint-disable no-unused-vars */
+/* eslint-disable react/prop-types */
+import { useEffect, useState } from "react";
+import { useLogin } from "../../hooks/useLogin";
+import Button from "../Elements/Button";
+import { useSelector } from "react-redux";
+// import { useNavigate } from "react-router-dom";
+
+const Navbar = () => {
+  //   const navigate = useNavigate();
+  const logout = () => {
+    localStorage.removeItem("email");
+    localStorage.removeItem("password");
+    localStorage.removeItem("token");
+    window.location.href = "/login";
+  };
+  const [totalCart, setTotalCart] = useState(0);
+  //   const [username, setUsername] = useState("");
+  const cart = useSelector((state) => state.cart.data);
+  useEffect(() => {
+    const sum = cart.reduce((acc, item) => {
+      return acc + item.qty;
+    }, 0);
+    setTotalCart(sum);
+  }, [cart]);
+  const username = useLogin();
+
+  return (
+    <div className="h-20 bg-blue-600 flex items-center text-white justify-end px-10">
+      {username}
+      <Button
+        classname={`bg-red-600 ml-5 ${
+          !localStorage.getItem("token") && "hidden"
+        }`}
+        type="button"
+        onClick={() => logout()}
+      >
+        Log out
+      </Button>
+      {localStorage.getItem("token") ? (
+        <div className="flex items-center bg-gray-800 p-2 rounded-md ml-5">
+          {totalCart}
+        </div>
+      ) : (
+        <div className=" items-center hidden bg-gray-800 p-2 rounded-md ml-5">
+          {totalCart}
+        </div>
+      )}
+    </div>
+  );
+};
+export default Navbar;

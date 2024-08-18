@@ -1,9 +1,12 @@
+/* eslint-disable react/prop-types */
 /* eslint-disable no-unused-vars */
 
 import { PropTypes } from "prop-types";
 import Button from "./../Elements/Button/index";
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../redux/slices/cartSlice";
 const CardProduct = ({ children }) => {
   return (
     <div className="w-full max-w-sm bg-gray-800 border border-gray-200 rounded-lg shadow mx-2 my-2 flex flex-col justify-between">
@@ -11,7 +14,7 @@ const CardProduct = ({ children }) => {
     </div>
   );
 };
-const header = ({ image, price, detail }) => {
+const Header = ({ image, price, detail }) => {
   return (
     <>
       <h1 className="flex text-lg justify-center text-white">Product</h1>
@@ -33,7 +36,7 @@ const header = ({ image, price, detail }) => {
     </>
   );
 };
-const body = ({ name, children }) => {
+const Body = ({ name, children }) => {
   return (
     <div className="px-8 pb-5 h-full">
       <h5 className="text-xl font-semibold tracking-tight text-white ">
@@ -43,11 +46,17 @@ const body = ({ name, children }) => {
     </div>
   );
 };
-const footer = ({ gen = "generasi ke ...", handleClick }) => {
+const Footer = ({ gen = "generasi ke ...", id }) => {
+  const disptach = useDispatch();
   return (
     <div className="flex items-center justify-between px-5 pb-5">
       <span className="text-xl font-bold text-white">{gen}</span>
-      <Button classname="bg-blue-600 " type="button" onClick={handleClick}>
+      <Button
+        classname="bg-blue-600 "
+        type="button"
+        // onClick={() => handleClick(id)}
+        onClick={() => disptach(addToCart({ id, qty: 1 }))}
+      >
         Add to cart
       </Button>
     </div>
@@ -56,7 +65,7 @@ const footer = ({ gen = "generasi ke ...", handleClick }) => {
 CardProduct.propTypes = {
   children: PropTypes.node.isRequired,
 };
-CardProduct.body = body;
-CardProduct.header = header;
-CardProduct.footer = footer;
+CardProduct.body = Body;
+CardProduct.header = Header;
+CardProduct.footer = Footer;
 export default CardProduct;

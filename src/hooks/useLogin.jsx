@@ -8,6 +8,9 @@ const useLogin = () => {
     if (token) {
       setUser(getUser(token));
     } else {
+      if (window.location.pathname == "/login") {
+        return;
+      }
       window.location.href = "/login";
     }
   }, []);

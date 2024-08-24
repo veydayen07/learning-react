@@ -1,7 +1,8 @@
-import { useLogin } from "../hooks/useLogin";
+import { useAuthenticate, useLogin } from "../hooks/useLogin";
 
 const ProfilePages = () => {
   const user = useLogin();
+  useAuthenticate();
   return (
     <>
       <div className="text-center h-screen flex justify-center items-center">

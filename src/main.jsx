@@ -15,6 +15,8 @@ import ErrorPage from "./pages/404";
 import { Provider } from "react-redux";
 import store from "./redux/store";
 import Navbar from "./components/Layouts/Navbar";
+import ToggleButton from "./components/Elements/Button/toggle";
+import { configureStore } from "@reduxjs/toolkit";
 
 const router = createBrowserRouter([
   {
@@ -65,6 +67,10 @@ const router = createBrowserRouter([
   {
     path: "/product/:id",
     element: <DetailProductPage />,
+  },
+  {
+    path: "/testt67",
+    element: <ToggleButton />,
   },
 ]);
 

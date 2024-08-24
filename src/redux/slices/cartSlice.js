@@ -1,6 +1,17 @@
 /* eslint-disable no-unused-vars */
+// Simulasi localStorage di Node.js
+const localStorage = {
+  getItem: (key) => {
+    // Implementasikan logika pengambilan data (misalnya dari file JSON)
+    return null; // Mengembalikan null untuk tujuan ini
+  },
+  setItem: (key, value) => {
+    // Implementasikan logika penyimpanan data (misalnya ke file JSON)
+    console.log(`Set ${key}: ${value}`);
+  },
+};
+
 import { createSlice } from "@reduxjs/toolkit";
-// import { data } from "autoprefixer";
 
 const cartSlice = createSlice({
   name: "cart",
@@ -22,5 +33,7 @@ const cartSlice = createSlice({
     },
   },
 });
+
+console.log(cartSlice);
 export const { addToCart } = cartSlice.actions;
 export default cartSlice.reducer;

@@ -1,10 +1,12 @@
 import { useParams } from "react-router-dom";
 import { getDetailProduct } from "../Services/product.service";
 import { useEffect, useState } from "react";
+import { useAuthenticate } from "../hooks/useLogin";
 
 const DetailProductPage = () => {
   const [detailProd, setDetailProd] = useState({});
   const id = useParams().id;
+  useAuthenticate();
   useEffect(() => {
     getDetailProduct(id, (res) => {
       setDetailProd(res);

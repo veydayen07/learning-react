@@ -7,15 +7,17 @@ const useLogin = () => {
     const token = localStorage.getItem("token");
     if (token) {
       setUser(getUser(token));
-    } else {
-      if (window.location.pathname == "/login") {
-        return;
-      }
-      window.location.href = "/login";
     }
   }, []);
   return user;
 };
-
-export { useLogin };
+const useAuthenticate = () => {
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      window.location.href = "/login";
+    }
+  }, []);
+};
+export { useLogin, useAuthenticate };
 // export default useLogin;

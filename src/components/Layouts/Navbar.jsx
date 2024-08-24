@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useLogin } from "../../hooks/useLogin";
 import Button from "../Elements/Button";
 import { useSelector } from "react-redux";
+// import { useLocation } from "react-router-dom";
 // import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
@@ -25,9 +26,16 @@ const Navbar = () => {
     setTotalCart(sum);
   }, [cart]);
   const username = useLogin();
-
+  // const location = useLocation();
+  console.log(location.pathname);
+  const isHidden =
+    location.pathname === "/login" || location.pathname === "/register";
   return (
-    <div className="h-20 bg-blue-600 flex items-center text-white justify-end px-10">
+    <div
+      className={`h-20 ${
+        isHidden ? "hidden" : "block"
+      } bg-blue-600 flex items-center text-white justify-end px-10`}
+    >
       {username}
       <Button
         classname={`bg-red-600 ml-5 ${

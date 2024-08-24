@@ -7,29 +7,19 @@ import Counter from "../components/Fragments/Counter";
 import { useEffect, useRef, useState } from "react";
 import { getProduct } from "./../Services/product.service";
 import { getUser } from "../Services/auth.service";
-import { useLogin } from "../hooks/useLogin";
+import { useAuthenticate, useLogin } from "../hooks/useLogin";
 import TableCart from "./../components/Fragments/TableCart";
 import Navbar from "./../components/Layouts/Navbar";
 
 const ProductPages = () => {
   const [total, setTotal] = useState(0);
   const [productsss, setProductsss] = useState([]);
-  // const [user, setUser] = useState("");
-
-  // console.log(productsss);
-  // useLogin();
+  useAuthenticate();
   useEffect(() => {
     getProduct((data) => {
       setProductsss(data);
     });
   }, []);
-  // const logout = () => {
-  //   localStorage.removeItem("email");
-  //   localStorage.removeItem("password");
-  //   localStorage.removeItem("token");
-  //   // window.location.reload();
-  //   window.location.href = "/login";
-  // };
 
   return (
     <>

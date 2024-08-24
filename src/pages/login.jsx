@@ -3,6 +3,7 @@ import AuthLayouts from "../components/Layouts/AuthLayouts";
 import FormLogin from "../components/Fragments/FormLogin";
 import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
+import ToggleButton from "./../components/Elements/Button/toggle";
 function Timer() {
   const timerId = useRef(null);
   const count = useRef(0);
@@ -26,6 +27,7 @@ const LoginPage = () => {
   return (
     <>
       <AuthLayouts title="Login" type="login">
+        <ToggleButton />
         <FormLogin />
         {/* <p className="text-center text-sm mt-5">
         Don&apos;t have an account?{" "}

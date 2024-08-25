@@ -18,7 +18,8 @@ const Navbar = () => {
   };
   const [totalCart, setTotalCart] = useState(0);
   //   const [username, setUsername] = useState("");
-  const cart = useSelector((state) => state.cart.data);
+  const cart = useSelector((state) => state.cart.data); //useSelector digunakan untuk mengakses state pada store redux , dalam case ini state.cart adalah nama redux /slice nya,
+  // lalu .data adalah nama properti (dalam case ini berbentuk object) di statenya atau initialState nya
   useEffect(() => {
     const sum = cart.reduce((acc, item) => {
       return acc + item.qty;

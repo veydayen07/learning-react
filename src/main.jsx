@@ -17,6 +17,7 @@ import store from "./redux/store";
 import Navbar from "./components/Layouts/Navbar";
 import ToggleButton from "./components/Elements/Button/toggle";
 import { configureStore } from "@reduxjs/toolkit";
+import TotalPriceProvider from "./Context/TestContext";
 
 const router = createBrowserRouter([
   {
@@ -77,8 +78,10 @@ const router = createBrowserRouter([
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>
-      <Navbar />
-      <RouterProvider router={router}></RouterProvider>
+      <TotalPriceProvider>
+        <Navbar />
+        <RouterProvider router={router}></RouterProvider>
+      </TotalPriceProvider>
     </Provider>
   </React.StrictMode>
 );

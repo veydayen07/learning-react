@@ -1,26 +1,38 @@
 /* eslint-disable no-unused-vars */
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
+import {
+  useTotalPrice,
+  useTotalPriceDispatch,
+} from "../../Context/TestContext";
 
 /* eslint-disable react/prop-types */
 const TableCart = ({ productsss }) => {
   const cart = useSelector((state) => state.cart.data);
-  const [totalPrice, setTotalPrice] = useState(0);
+  // const [totalPrice, setTotalPrice] = useState(0);
+  const dispatch = useTotalPriceDispatch();
+  const { total } = useTotalPrice();
+  console.log(total);
   useEffect(() => {
     if (productsss.length > 0 && cart.length > 0) {
-      setTotalPrice(
-        cart.reduce((acc, currVal) => {
-          const prod = productsss.find((item) => item.id === currVal.id);
-          if (prod) {
-            return acc + prod.price * currVal.qty;
-          } else {
-            return acc;
-          }
-        }, 0)
-      );
+      const sum = cart.reduce((acc, currVal) => {
+        const prod = productsss.find((item) => item.id === currVal.id);
+        if (prod) {
+          return acc + prod.price * currVal.qty;
+        } else {
+          return acc;
+        }
+      }, 0);
+      // setTotalPrice(sum);
+      dispatch({
+        type: "UPDATE",
+        payload: { total: sum },
+      });
+      // console.log(typeof sum.toString());
+      localStorage.setItem("totalPrice", sum.toString());
       localStorage.setItem("cart", JSON.stringify(cart));
     }
-  }, [cart, productsss]);
+  }, [cart, dispatch, productsss]);
   const totalRef = useRef(null);
   useEffect(() => {
     if (cart.length > 0) {
@@ -73,7 +85,7 @@ const TableCart = ({ productsss }) => {
             Total
           </td>
           <td className="font-bold" colSpan={2}>
-            {totalPrice.toLocaleString("en-US", {
+            {total.toLocaleString("en-US", {
               style: "currency",
               currency: "USD",
             })}

@@ -5,10 +5,15 @@ import { useEffect, useState } from "react";
 import { useLogin } from "../../hooks/useLogin";
 import Button from "../Elements/Button";
 import { useSelector } from "react-redux";
+import { useTotalPrice } from "../../Context/TestContext";
 // import { useLocation } from "react-router-dom";
 // import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
+  const { total } = useTotalPrice();
+  console.log(total);
+
+  // const { total } = useTotalPrice();
   //   const navigate = useNavigate();
   const logout = () => {
     localStorage.removeItem("email");
@@ -47,15 +52,13 @@ const Navbar = () => {
       >
         Log out
       </Button>
-      {localStorage.getItem("token") ? (
-        <div className="flex items-center bg-gray-800 p-2 rounded-md ml-5">
-          {totalCart}
-        </div>
-      ) : (
-        <div className=" items-center hidden bg-gray-800 p-2 rounded-md ml-5">
-          {totalCart}
-        </div>
-      )}
+      <div
+        className={`flex items-center ${
+          localStorage.getItem("token") ? "" : "hidden"
+        } bg-gray-800 p-2 rounded-md ml-5`}
+      >
+        item : {totalCart} | price : {total}
+      </div>
     </div>
   );
 };

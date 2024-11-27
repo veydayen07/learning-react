@@ -24,7 +24,6 @@ const cartSlice = createSlice({
         (item) => item.id === action.payload.id
       );
       if (existData) {
-        console.log("existData : ", existData);
         existData.qty = existData.qty + 1;
       } else {
         state.data.push(action.payload); //action.payload bisa dianalogikan seperti parameter yang menerima sebuah argumen

@@ -28,7 +28,9 @@ const FormRegister = () => {
         type="password"
         placeholder="confirm your password"
       />
-      <Button classname="bg-blue-600 w-full">Submit</Button>
+      <Button classname="bg-blue-600 w-full" type="submit">
+        Submit
+      </Button>
     </form>
   );
 };

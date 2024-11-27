@@ -18,6 +18,7 @@ import Navbar from "./components/Layouts/Navbar";
 import ToggleButton from "./components/Elements/Button/toggle";
 import { configureStore } from "@reduxjs/toolkit";
 import TotalPriceProvider from "./Context/TestContext";
+import FormLogin from "./components/Fragments/FormLogin";
 
 const router = createBrowserRouter([
   {
@@ -72,6 +73,10 @@ const router = createBrowserRouter([
   {
     path: "/testt67",
     element: <ToggleButton />,
+  },
+  {
+    path: "/formlogin",
+    element: <FormLogin />,
   },
 ]);
 
